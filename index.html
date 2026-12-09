@@ -16,22 +16,26 @@
     <script>
       (function () {
         var ua = navigator.userAgent || '';
-        // Facebook, Instagram, Messenger, Snapchat, TikTok, LINE, or any Android in-app view
-        var inApp = /FBAN|FBAV|FB_IAB|Instagram|Messenger|Snapchat|TikTok|Line\/|; wv\)/i.test(ua);
         var isAndroid = /Android/i.test(ua);
         var isIOS = /iPhone|iPad|iPod/i.test(ua);
+        // In-app browsers (Facebook, Instagram, Messenger, Snapchat, TikTok, LINE, Android web views)
+        var inApp = /FBAN|FBAV|FB_IAB|Instagram|Messenger|Snapchat|TikTok|Line\/|; wv\)/i.test(ua);
+        // Phone-brand browsers and others that look like Chrome but are not Chrome
+        var otherBrowser = /SamsungBrowser|MiuiBrowser|XiaoMi|OPR\/|Opera|OPT\/|HuaweiBrowser|HeyTapBrowser|VivoBrowser|EdgA\/|YaBrowser|UCBrowser|Firefox|DuckDuckGo|Version\/\d/i.test(ua);
+        var isChrome = /Chrome\/\d/.test(ua) && !inApp && !otherBrowser;
         var url = location.href.split('#')[0];
 
-        if (inApp && isAndroid && url.indexOf('noredirect') === -1) {
-          // Open the same page in Chrome; if Chrome is missing, stay here
+        // Android: open the invitation in Chrome if it isn't already there.
+        // If Chrome is not installed, or the guest declines, the page simply stays here.
+        if (isAndroid && !isChrome && url.indexOf('noredirect') === -1) {
           var back = url + (url.indexOf('?') === -1 ? '?' : '&') + 'noredirect=1';
           location.href = 'intent://' + url.replace(/^https?:\/\//, '') +
             '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' +
             encodeURIComponent(back) + ';end';
         }
 
+        // iPhone: apps can't switch browser by themselves, so show a small tip inside in-app browsers
         if (inApp && isIOS) {
-          // iPhone apps can't switch browser by themselves, so show a small tip
           document.addEventListener('DOMContentLoaded', function () {
             var bar = document.createElement('div');
             bar.textContent = 'For the best view, tap ••• and choose "Open in Safari"';
