@@ -2,7 +2,9 @@
    Beige & burgundy (نبيتي), mostly beige – always light, even in dark mode
    ========================================================= */
 :root {
-  color-scheme: only light;
+  /* 'light dark' tells Chrome & Samsung Internet the page handles dark mode itself,
+     so they don't recolour it; every colour below is set explicitly, so it stays beige */
+  color-scheme: light dark;
 
   /* Mostly beige, with burgundy (نبيتي) accents */
   --bg: #f5ecdf;
@@ -19,7 +21,7 @@
   --card: #fbf6ef;
   --shadow: rgba(90, 60, 40, 0.14);
 
-  --quran: 'Amiri', 'Traditional Arabic', serif;
+  --quran: 'Amiri', 'Noto Naskh Arabic', 'Geeza Pro', 'Traditional Arabic', 'Arial', serif;
   --serif: 'Dancing Script', cursive;
   --sans: 'Quicksand', system-ui, sans-serif;
 }
@@ -188,7 +190,7 @@ body {
 }
 /* Reveal the whole verse from right to left, like writing (no blur, no splitting) */
 .aya-text {
-  display: inline;
+  display: block;
   opacity: 0;
   clip-path: inset(0 0 0 100%);
   animation: ayaIn 2.2s ease .6s forwards;
