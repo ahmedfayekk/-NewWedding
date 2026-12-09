@@ -179,8 +179,21 @@ body {
 .aya-star { position: absolute; top: -16px; left: 50%; width: 30px; height: 30px; margin-left: -15px; animation: spin 18s linear infinite; }
 .aya { font-family: var(--quran); font-weight: 700; color: var(--text); font-size: clamp(1.25rem, 5.4vw, 1.6rem); line-height: 2.1; }
 .bracket { color: var(--gold); font-weight: 400; margin: 0 4px; }
-.word { display: inline-block; white-space: pre; opacity: 0; animation: wordIn .8s ease forwards; }
-@keyframes wordIn { from { opacity: 0; transform: translateY(10px); filter: blur(5px); } to { opacity: 1; transform: none; filter: none; } }
+/* Keep the Quran verse as one text run so Arabic letters and tashkeel always join correctly */
+.aya, .bismillah {
+  letter-spacing: 0 !important;
+  word-spacing: normal;
+  font-feature-settings: normal;
+  font-variant-ligatures: normal;
+}
+/* Reveal the whole verse from right to left, like writing (no blur, no splitting) */
+.aya-text {
+  display: inline;
+  opacity: 0;
+  clip-path: inset(0 0 0 100%);
+  animation: ayaIn 2.2s ease .6s forwards;
+}
+@keyframes ayaIn { to { opacity: 1; clip-path: inset(0 0 0 0); } }
 .aya-ref { font-size: .8rem; letter-spacing: .12em; color: var(--muted); margin-top: 2px; }
 
 /* The scene has no frame – its edges fade softly into the page */

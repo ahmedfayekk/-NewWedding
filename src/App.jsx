@@ -49,18 +49,6 @@ function Reveal({ children, delay = 0, className = '' }) {
   )
 }
 
-// Word-by-word reveal (keeps Arabic letters connected)
-function Words({ text, delay = 0, step = 0.12 }) {
-  const words = text.split(' ')
-  return words.map((w, i) => (
-    <span key={i} className="word" style={{ animationDelay: `${delay + i * step}s` }}>
-      {i === 0 && <span className="bracket">﴿</span>}
-      {w}
-      {i === words.length - 1 ? <span className="bracket">﴾</span> : ' '}
-    </span>
-  ))
-}
-
 // Card that tilts in 3D following the finger / mouse
 function TiltCard({ children, className = '' }) {
   const ref = useRef(null)
@@ -197,7 +185,9 @@ export default function App() {
               <div className="aya-frame fade-up" style={{ animationDelay: '0.3s' }}>
                 <Star className="aya-star" />
                 <p className="aya">
-                  <Words text={AYA} delay={0.6} step={0.11} />
+                  <span className="aya-text">
+                    <span className="bracket">﴿</span>{AYA}<span className="bracket">﴾</span>
+                  </span>
                 </p>
                 <p className="aya-ref" dir="ltr" lang="en">Surah Ar-Rum · 30:21</p>
               </div>
