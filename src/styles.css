@@ -26,6 +26,29 @@
   --sans: 'Quicksand', system-ui, sans-serif;
 }
 
+/* The page's own dark-mode styles.
+   Many phone browsers and in-app browsers only stop forcing their own dark mode
+   when a site provides dark-mode styles. These keep the exact same beige design. */
+@media (prefers-color-scheme: dark) {
+  :root {
+  --bg: #f5ecdf;
+  --bg-top: #faf5ec;
+  --pattern: #7b1e2e;
+  --text: #3d1a1f;
+  --accent: #7b1e2e;
+  --rose-soft: #dcc4a3;
+  --blush: #ecdcc4;
+  --sky: #efe2cf;
+  --gold: #9a7438;
+  --gold-soft: #c9a46a;
+  --muted: #6e5a50;
+  --card: #fbf6ef;
+  --shadow: rgba(90, 60, 40, 0.14);
+  }
+  html, body { background-color: var(--bg); color: var(--text); }
+}
+
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; background: var(--bg); overflow-x: hidden; }
 
